@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Independent car inspection services in Peshawar, Pakistan. Make a more informed decision before buying or selling a car." />
+  <title>Khyber AutoCheck — Know the car before you own it.</title>
+  <style>
+    :root {
+      --ink: #17221f;
+      --muted: #68736e;
+      --paper: #f7f8f5;
+      --white: #fff;
+      --green: #1d493b;
+      --lime: #c9e27b;
+      --line: #e3e8e1;
+      --radius: 18px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px;
+      background: var(--green); color: var(--lime); font-size: 18px;
+    }
+    .brand span:last-child { font-size: 17px; }
+    nav { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: 14px; }
+    nav a:hover { color: var(--green); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 19px; border: 0; border-radius: 999px; cursor: pointer;
+      background: var(--green); color: white; font-weight: 650; transition: .2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); background: #12372c; }
+    .btn.light { background: var(--white); color: var(--green); border: 1px solid var(--line); }
+    .hero { padding: 100px 0 82px; display: grid; grid-template-columns: 1.12fr .88fr; gap: 64px; align-items: center; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    h1 { margin: 18px 0 22px; max-width: 680px; font-size: clamp(42px, 6vw, 70px); line-height: 1.04; letter-spacing: -.065em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero p { max-width: 540px; color: var(--muted); font-size: 17px; margin: 0 0 30px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 12px; margin-top: 28px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #79a75a; }
+    .visual {
+      min-height: 390px; position: relative; overflow: hidden; border-radius: 28px;
+      background: var(--green); padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      color: white;
+    }
+    .visual:before, .visual:after {
+      content: ""; position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%;
+      width: 330px; height: 330px; right: -80px; top: 22px;
+    }
+    .visual:after { width: 230px; height: 230px; right: -30px; top: 72px; }
+    .visual-top, .visual-bottom { position: relative; z-index: 1; }
+    .visual-top { display: flex; justify-content: space-between; font-size: 12px; color: #d5e1d9; }
+    .car-art { position: relative; z-index: 1; margin: 40px -10px 20px; }
+    .car-art svg { width: 100%; height: auto; }
+    .visual-bottom strong { display: block; font-size: 23px; letter-spacing: -.04em; }
+    .visual-bottom span { color: #d5e1d9; font-size: 13px; }
+    .trust-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 0; }
+    .trust-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+    .trust-inner b { color: var(--ink); font-weight: 700; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 610px; margin-bottom: 38px; }
+    h2 { font-size: clamp(30px, 4vw, 43px); line-height: 1.1; letter-spacing: -.05em; margin: 12px 0; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .service {
+      background: var(--white); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; min-height: 235px;
+    }
+    .service-number { color: #91a095; font-size: 12px; font-weight: 800; }
+    .service h3 { margin: 35px 0 8px; font-size: 20px; letter-spacing: -.03em; }
+    .service p { color: var(--muted); font-size: 14px; margin: 0; }
+    .how { background: #edf1eb; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .step { border-top: 1px solid #cdd7ce; padding-top: 20px; }
+    .step span { color: var(--green); font-weight: 800; font-size: 12px; }
+    .step h3 { margin: 12px 0 7px; font-size: 19px; }
+    .step p { color: var(--muted); font-size: 14px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: start; }
+    .about-copy p { color: var(--muted); margin-top: 0; }
+    .promise { background: var(--green); color: white; padding: 30px; border-radius: var(--radius); }
+    .promise strong { display: block; font-size: 22px; letter-spacing: -.03em; margin-bottom: 8px; }
+    .promise p { color: #d5e1d9; margin: 0; font-size: 14px; }
+    .contact { background: var(--green); color: white; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: start; }
+    .contact .eyebrow { color: var(--lime); }
+    .contact h2 { max-width: 430px; }
+    .contact-copy p { color: #d5e1d9; max-width: 390px; }
+    .contact-meta { margin-top: 28px; color: #d5e1d9; font-size: 14px; }
+    form { background: white; color: var(--ink); padding: 28px; border-radius: var(--radius); }
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 12px; font-weight: 750; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 12px 13px;
+      background: #fbfcfa; color: var(--ink); outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(29,73,59,.09); }
+    textarea { min-height: 90px; resize: vertical; }
+    form .btn { width: 100%; margin-top: 4px; }
+    .form-hint { color: var(--muted); font-size: 11px; margin: 12px 0 0; text-align: center; }
+    footer { padding: 25px 0; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 800px) {
+      nav { gap: 15px; } nav a:not(.btn) { display: none; }
+      .hero, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 70px 0 55px; }
+      .visual { min-height: 320px; }
+      .services { grid-template-columns: 1fr; }
+      .service { min-height: auto; }
+      .service h3 { margin-top: 22px; }
+      .steps { grid-template-columns: 1fr; gap: 25px; }
+      section { padding: 65px 0; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: min(var(--max), calc(100% - 28px)); }
+      .topbar { height: 66px; }
+      .brand span:last-child { font-size: 15px; }
+      .topbar > .btn { padding: 10px 13px; font-size: 12px; }
+      h1 { font-size: 43px; }
+      .visual { padding: 22px; }
+      form { padding: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#" aria-label="Khyber AutoCheck home">
+      <span class="brand-mark">K</span><span>Khyber AutoCheck</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+      <a class="btn" href="#contact">Book an inspection ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">Independent vehicle inspections · Peshawar</div>
+        <h1>Buy with clarity.<br /><em>Sell with confidence.</em></h1>
+        <p>Make your next car decision with more confidence. Get a professional, independent inspection before you buy or sell a vehicle in Peshawar.</p>
+        <div class="actions">
+          <a class="btn" href="#contact">Book an inspection ↗</a>
+          <a class="btn light" href="#services">Explore services</a>
+        </div>
+        <div class="hero-note"><span class="dot"></span> Serving Peshawar and nearby areas · By appointment</div>
+      </div>
+      <div class="visual" aria-label="Minimal car illustration">
+        <div class="visual-top"><span>KHYBER AUTOCHECK</span><span>01 / INSPECTION</span></div>
+        <div class="car-art">
+          <svg viewBox="0 0 520 230" role="img" aria-label="Line illustration of a car">
+            <path d="M54 151 L78 112 Q88 98 112 94 L177 83 L222 42 Q234 31 252 31 L353 31 Q373 31 389 49 L435 101 L466 111 Q479 116 482 132 L485 163 L456 174 L64 174 L38 164 L38 145 Q40 137 54 151Z" fill="none" stroke="#d5e1d9" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M191 82 L231 43 Q238 37 252 37 L300 37 L300 91 L181 91Z" fill="none" stroke="#d5e1d9" stroke-width="3"/>
+            <path d="M310 37 L352 37 Q369 37 381 51 L417 94 L310 94Z" fill="none" stroke="#d5e1d9" stroke-width="3"/>
+            <path d="M82 112 L433 112 M300 38 L300 94" stroke="#d5e1d9" stroke-width="2" opacity=".55"/>
+            <circle cx="133" cy="172" r="28" fill="#1d493b" stroke="#c9e27b" stroke-width="5"/>
+            <circle cx="133" cy="172" r="10" fill="none" stroke="#d5e1d9" stroke-width="3"/>
+            <circle cx="402" cy="172" r="28" fill="#1d493b" stroke="#c9e27b" stroke-width="5"/>
+            <circle cx="402" cy="172" r="10" fill="none" stroke="#d5e1d9" stroke-width="3"/>
+            <path d="M43 144 L77 144 M461 133 L483 133" stroke="#c9e27b" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="visual-bottom"><strong>Know before you go.</strong><span>A clearer picture of the car you're considering.</span></div>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div class="wrap trust-inner">
+        <span><b>Buyer inspections</b> · Before you purchase</span>
+        <span><b>Seller inspections</b> · Prepare to list</span>
+        <span><b>Local service</b> · Peshawar, Pakistan</span>
+      </div>
+    </div>
+
+    <section id="services" class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we inspect</div>
+        <h2>Make the decision with better information.</h2>
+        <p>Choose the inspection that matches your situation. The exact checklist and availability can be confirmed when you book.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <div class="service-number">01 / BUYER</div>
+          <h3>Pre-purchase inspection</h3>
+          <p>Thinking of buying a used car? Request an independent check to help you understand its visible condition before you commit.</p>
+        </article>
+        <article class="service">
+          <div class="service-number">02 / SELLER</div>
+          <h3>Pre-sale inspection</h3>
+          <p>Planning to sell your car? Get its condition reviewed so you can prepare for buyer questions with clearer information.</p>
+        </article>
+        <article class="service">
+          <div class="service-number">03 / CONDITION</div>
+          <h3>General vehicle check</h3>
+          <p>Need a second opinion on a vehicle? Ask about a condition-focused inspection for your particular concerns.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="how">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Simple process</div>
+          <h2>Three steps to a clearer decision.</h2>
+        </div>
+        <div class="steps">
+          <div class="step"><span>STEP 01</span><h3>Tell us about the car</h3><p>Share the vehicle make, model, location and whether you're buying or selling.</p></div>
+          <div class="step"><span>STEP 02</span><h3>Confirm your appointment</h3><p>We'll discuss the inspection scope, location, timing and price before confirming.</p></div>
+          <div class="step"><span>STEP 03</span><h3>Review the findings</h3><p>Receive the agreed inspection findings and use them to make a more informed decision.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="wrap">
+      <div class="about-grid">
+        <div>
+          <div class="eyebrow">The Khyber AutoCheck standard</div>
+          <h2>Independent eyes. Informed choices.</h2>
+        </div>
+        <div class="about-copy">
+          <p>Buying or selling a car is a major decision. Khyber AutoCheck is designed to make that process more transparent by offering vehicle inspection services in Peshawar.</p>
+          <p>Our goal is simple: explain what was checked, communicate findings clearly, and help customers ask better questions before making a decision.</p>
+          <div class="promise"><strong>Clear findings. No pressure.</strong><p>An inspection is an assessment of a vehicle's condition at a particular time, not a guarantee of future performance. We explain the scope and limitations before the appointment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <div class="eyebrow">Book an inspection</div>
+          <h2>Let's take a closer look.</h2>
+          <p>Send your details and we'll help you discuss the right inspection for your vehicle.</p>
+          <div class="contact-meta">
+            <div><strong>Service area</strong><br />Peshawar, Khyber Pakhtunkhwa, Pakistan</div>
+            <br />
+            <div><strong>Appointments</strong><br />By prior confirmation</div>
+          </div>
+        </div>
+        <form id="bookingForm">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" placeholder="e.g. Ahmad" required /></div>
+          <div class="field"><label for="phone">Phone / WhatsApp number</label><input id="phone" name="phone" type="tel" placeholder="+92 3XX XXXXXXX" required /></div>
+          <div class="field"><label for="service">What do you need?</label>
+            <select id="service" name="service" required>
+              <option value="">Select a service</option>
+              <option>Pre-purchase inspection</option>
+              <option>Pre-sale inspection</option>
+              <option>General vehicle check</option>
+            </select>
+          </div>
+          <div class="field"><label for="car">Car make and model</label><input id="car" name="car" placeholder="e.g. Toyota Corolla 2018" required /></div>
+          <div class="field"><label for="location">Vehicle location</label><input id="location" name="location" placeholder="Area in Peshawar" required /></div>
+          <div class="field"><label for="message">Additional details (optional)</label><textarea id="message" name="message" placeholder="Anything specific you'd like us to check?"></textarea></div>
+          <button class="btn" type="submit">Send booking request ↗</button>
+          <p class="form-hint">This opens WhatsApp with your request. No appointment is confirmed until we reply.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> Khyber AutoCheck. All rights reserved.</span>
+      <span>Independent car inspection · Peshawar, Pakistan</span>
+    </div>
+  </footer>
+
+  <script>
+    // IMPORTANT: Replace this with your own WhatsApp number in international format.
+    // Pakistan example format: 923001234567 (no +, spaces or dashes).
+    const BUSINESS_WHATSAPP_NUMBER = "92XXXXXXXXXX";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("bookingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const data = new FormData(event.currentTarget);
+      const fields = {
+        name: data.get("name").trim(),
+        phone: data.get("phone").trim(),
+        service: data.get("service"),
+        car: data.get("car").trim(),
+        location: data.get("location").trim(),
+        message: data.get("message").trim()
+      };
+
+      const message = [
+        "Hello Khyber AutoCheck, I would like to request an inspection.",
+        "",
+        `Name: ${fields.name}`,
+        `Phone: ${fields.phone}`,
+        `Service: ${fields.service}`,
+        `Vehicle: ${fields.car}`,
+        `Location: ${fields.location}`,
+        `Additional details: ${fields.message || "None"}`
+      ].join("\n");
+
+      if (!/^92\d{10}$/.test(BUSINESS_WHATSAPP_NUMBER)) {
+        alert("Website setup needed: please add your WhatsApp number in the BUSINESS_WHATSAPP_NUMBER setting in the JavaScript.");
+        return;
+      }
+
+      const url = `https://wa.me/${BUSINESS_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
